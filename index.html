@@ -63,7 +63,7 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 24px)}
 @media (min-width:1000px){.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
 ol.flow{margin:6px 0;padding-left:0;list-style:none;counter-reset:s}
 ol.flow li{counter-increment:s;position:relative;padding:3px 0 22px 54px;margin:0}
-ol.flow li:before{content:counter(s);position:absolute;left:0;top:1px;width:38px;height:38px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;text-align:center;line-height:38px;font-size:.95em;font-family:"Bricolage Grotesque","Public Sans",sans-serif}
+ol.flow li:before{content:counter(s);position:absolute;left:0;top:1px;width:38px;height:38px;border-radius:50%;background:var(--sc,var(--pri));color:#fff;font-weight:700;text-align:center;line-height:38px;font-size:.95em;font-family:"Bricolage Grotesque","Public Sans",sans-serif}
 ol.flow li:after{content:"";position:absolute;left:18px;top:44px;bottom:4px;width:2px;background:var(--line)}
 ol.flow li:last-child:after{display:none}
 .tbl{border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -101,6 +101,33 @@ details.sub ul{margin:0 0 14px;color:var(--mut);font-size:.95em;padding-left:1.1
 .dokumen p{max-width:70ch}
 .small{font-size:.88em;color:var(--mut);margin-top:10px}
 footer{margin-top:clamp(56px,8vw,100px);padding-top:22px;border-top:1px solid var(--line);font-size:.88em;color:var(--mut);max-width:1000px}
+.prose-p{max-width:70ch}
+.jalur{--sc:#0b4590}
+.jalur-b{--sc:#0e7c6e}
+.tag{display:inline-block;background:#fff;color:var(--sc);border:1.5px solid var(--sc);font-weight:700;font-size:.8em;padding:4px 14px;border-radius:999px;margin-bottom:14px}
+.jalur h3{color:var(--sc)}
+.jalur .tbl{border-color:var(--sc)}
+.jalur .tbl th{border-bottom-color:var(--sc)}
+.ref{display:block;margin-top:4px;font-size:.8em;line-height:1.4;color:var(--mut);font-weight:600}
+ul.plain{list-style:none;padding:0;margin:0 0 30px}
+ul.plain li{border-left:3px solid var(--sc);padding:2px 0 2px 16px;margin:0 0 18px}
+.cmp table{table-layout:fixed}
+.cmp th[scope=row]{background:#fff;font-weight:700;border-bottom:1px solid var(--line)}
+.cmp td:first-child,.cmp th:first-child{width:21%}
+.cmp thead th:nth-child(2){color:#0b4590}
+.cmp thead th:nth-child(3){color:#0e7c6e}
+.cmp td[data-label="Menjadi LAPI"]{border-left:3px solid #0b4590}
+.cmp td[data-label="Akreditasi penerbit"]{border-left:3px solid #0e7c6e}
+@media (max-width:699px){
+ .cmp thead{display:none}
+ .cmp table,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:auto!important}
+ .cmp tr{padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+ .cmp tr:last-child{border-bottom:0}
+ .cmp th[scope=row],.cmp td{border:0;padding:3px 0}
+ .cmp th[scope=row]{font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-size:1.1em;margin-bottom:4px}
+ .cmp td{padding-left:12px;margin:6px 0}
+ .cmp td:before{content:attr(data-label);display:block;font-size:.78em;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--mut)}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{button,.toc{display:none}details>*{display:block}.top{display:none}}
 </style>
@@ -126,11 +153,11 @@ footer{margin-top:clamp(56px,8vw,100px);padding-top:22px;border-top:1px solid va
 </section>
 <div class="note">Cakupan aturan ini hanya <b>buku ilmiah</b> (cetak dan elektronik), bukan jurnal. Rangkuman ini disusun dari batang tubuh (Pasal 1–36) beserta formulir Lampiran I dan II, lalu diperiksa ulang terhadap salinan resmi BRIN. Untuk pengajuan, selalu rujuk teks resmi.</div>
 <div class="shell">
-<nav class="toc" aria-label="Daftar isi"><details id="toc"><summary>Daftar isi</summary><ol><li><a href="#gambaran">Gambaran singkat</a></li><li><a href="#peran">Peran para pihak</a></li><li><a href="#alur">Alur akreditasi</a></li><li><a href="#peta">Peta pikiran</a></li><li><a href="#ipb">Catatan untuk IPB Press</a></li><li><a href="#dokumen">Daftar periksa dan dokumen</a></li></ol></details></nav>
+<nav class="toc" aria-label="Daftar isi"><details id="toc"><summary>Daftar isi</summary><ol><li><a href="#gambaran">Gambaran singkat</a></li><li><a href="#peran">Peran para pihak</a></li><li><a href="#banding">Dua prosedur sekilas</a></li><li><a href="#lapi">Prosedur menjadi LAPI</a></li><li><a href="#penerbit">Prosedur akreditasi penerbit</a></li><li><a href="#peta">Peta pikiran</a></li><li><a href="#ipb">Catatan untuk IPB Press</a></li><li><a href="#dokumen">Daftar periksa dan dokumen</a></li></ol></details></nav>
 <div class="content">
 <section id="gambaran" class="prose">
 <h2>Gambaran singkat</h2>
-<p>BRIN menetapkan <b>Lembaga Akreditasi Penerbit Ilmiah (LAPI)</b>. LAPI lalu menilai penerbit melalui asesor, dan penerbit yang semua indikatornya sesuai mendapat status terakreditasi beserta nomor akreditasi. Tujuannya: meningkatkan kualitas dan produktivitas buku ilmiah, memastikan kelayakan substansi naskah, memberi jaminan mutu bagi pengguna dan pihak terkait, serta menjaga proses dan luaran sesuai kaidah penerbitan ilmiah (Pasal 3).</p>
+<p>BRIN menetapkan <b>Lembaga Akreditasi Penerbit Ilmiah (LAPI)</b>. LAPI lalu menilai penerbit melalui asesor, dan penerbit yang semua indikatornya sesuai mendapat status terakreditasi beserta nomor akreditasi. Tujuannya: meningkatkan kualitas dan produktivitas buku ilmiah, memastikan kelayakan substansi naskah, memberi jaminan mutu bagi pengguna dan pihak terkait, serta menjaga proses dan luaran sesuai kaidah penerbitan ilmiah (Pasal 3). Peraturan ini memuat dua prosedur yang terpisah: penetapan LAPI oleh BRIN (Pasal 4–16) dan akreditasi penerbit oleh LAPI (Pasal 17–34).</p>
 </section>
 <section id="peran" class="peran">
 <h2>Peran para pihak</h2>
@@ -142,25 +169,87 @@ footer{margin-top:clamp(56px,8vw,100px);padding-top:22px;border-top:1px solid va
 <li><b>Mitra Bestari</b>pakar yang menelaah substansi naskah sebelum terbit.</li>
 </ul>
 </section>
-<section id="alur" class="alur">
-<h2>Alur akreditasi penerbit</h2>
+<section id="banding" class="banding">
+<h2>Dua prosedur, dua pemohon</h2>
+<p class="prose-p">Peraturan ini mengatur dua prosedur yang terpisah. Prosedur pertama menetapkan institusi sebagai LAPI. Prosedur kedua dijalankan LAPI untuk mengakreditasi penerbit.</p>
+<div class="tbl cmp"><table>
+<thead><tr><th scope="col">Aspek</th><th scope="col">Menjadi LAPI (Pasal 4–16)</th><th scope="col">Akreditasi penerbit (Pasal 17–34)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pemohon</th><td data-label="Menjadi LAPI">Institusi yang ingin menjadi LAPI, diajukan oleh pimpinan institusi</td><td data-label="Akreditasi penerbit">Penerbit Ilmiah</td></tr>
+<tr><th scope="row">Pihak yang memproses</th><td data-label="Menjadi LAPI">Kepala BRIN; diproses Deputi melalui sekretariat (Direktorat Pengembangan Kompetensi)</td><td data-label="Akreditasi penerbit">LAPI, melalui asesor dengan mekanisme yang ditetapkan LAPI</td></tr>
+<tr><th scope="row">Persyaratan</th><td data-label="Menjadi LAPI">Administrasi dan teknis, Pasal 5–8</td><td data-label="Akreditasi penerbit">Administrasi dan teknis, Pasal 18–24</td></tr>
+<tr><th scope="row">Formulir dan penilaian</th><td data-label="Menjadi LAPI">Lampiran I: Sesuai atau Tidak</td><td data-label="Akreditasi penerbit">Lampiran II: Sesuai, Perbaikan Minor, atau Perbaikan Mayor</td></tr>
+<tr><th scope="row">Hasil</th><td data-label="Menjadi LAPI">Keputusan Kepala BRIN tentang penetapan LAPI</td><td data-label="Akreditasi penerbit">Status terakreditasi disertai nomor akreditasi</td></tr>
+<tr><th scope="row">Masa berlaku</th><td data-label="Menjadi LAPI">5 tahun</td><td data-label="Akreditasi penerbit">5 tahun</td></tr>
+<tr><th scope="row">Pengawasan</th><td data-label="Menjadi LAPI">Evaluasi tiap tahun berdasarkan laporan kinerja; surveilans oleh BRIN paling sedikit setahun sekali atau sesuai kebutuhan</td><td data-label="Akreditasi penerbit">Surveilans oleh LAPI paling sedikit setahun sekali atau sesuai kebutuhan</td></tr>
+<tr><th scope="row">Batas perbaikan</th><td data-label="Menjadi LAPI">Paling lama 1 tahun</td><td data-label="Akreditasi penerbit">Paling lama 6 bulan</td></tr>
+<tr><th scope="row">Pencabutan</th><td data-label="Menjadi LAPI">Keputusan Kepala BRIN, diumumkan melalui sistem informasi BRIN</td><td data-label="Akreditasi penerbit">Berita acara, diinformasikan kepada penerbit dan publik melalui sistem informasi BRIN</td></tr>
+<tr><th scope="row">Setelah berakhir dan dicabut</th><td data-label="Menjadi LAPI">Penetapan kembali (Pasal 16)</td><td data-label="Akreditasi penerbit">Akreditasi ulang (Pasal 34)</td></tr>
+</tbody></table></div>
+</section>
+<section id="lapi" class="jalur jalur-a">
+<span class="tag">Jalur 1 · untuk institusi yang ingin menjadi LAPI</span>
+<h2>Prosedur menjadi LAPI</h2>
 <div class="two">
-<div><h3>Enam tahapan</h3>
+<div>
+<h3>Mengajukan dan menetapkan</h3>
 <ol class="flow">
-<li><b>Penuhi persyaratan</b> administrasi (Pasal 18) dan teknis (Pasal 19).</li>
-<li><b>Asesmen oleh LAPI</b> memakai formulir dan berita acara pada Lampiran II. Berita acara ditandatangani penerbit, ketua dewan editor, dan asesor.</li>
-<li><b>Penilaian per butir</b>: Sesuai, Perbaikan Minor, atau Perbaikan Mayor (lihat tabel).</li>
-<li><b>Tindak lanjut catatan</b> bila ada minor atau mayor, dalam jangka waktu yang disepakati LAPI dan penerbit.</li>
-<li><b>Status terakreditasi</b> bila semua indikator Sesuai. Nomor akreditasi diberikan melalui LAPI setelah teregistrasi di pangkalan data BRIN, dan penerbitannya dilakukan dalam 1 hari kerja. Penerbit berhak mencantumkan status dan nomornya.</li>
-<li><b>Surveilans</b> oleh LAPI paling sedikit setahun sekali. Ketidaksesuaian wajib diperbaiki paling lama 6 bulan, jika tidak penetapan dicabut dan diumumkan. Akreditasi ulang dapat diajukan setelah status berakhir dan dicabut (redaksi Pasal 34 memakai “dan”).</li>
-</ol></div>
-<div><h3>Arti penilaian per butir</h3>
+<li><b>Siapkan persyaratan.</b> Administrasi: surat keterangan unit kerja yang ditetapkan pimpinan instansi pemerintah atau akta pendirian bagi institusi berbadan hukum, dokumen struktur organisasi, dan laporan keuangan tahunan. Teknis: sistem manajemen akreditasi yang terdokumentasi, sistem informasi manajemen akreditasi, dan paling sedikit 3 asesor tetap tersertifikasi BRIN. <span class="ref">Pasal 5–8</span></li>
+<li><b>Ajukan permohonan.</b> Pimpinan institusi mengajukan permohonan penetapan LAPI kepada Kepala BRIN dengan tembusan kepada Deputi. Bila belum punya asesor tetap, ajukan sertifikasi calon asesor bersamaan dengan permohonan ini. <span class="ref">Pasal 8 dan Pasal 14 ayat (1)</span></li>
+<li><b>Penugasan.</b> Kepala BRIN menugaskan Deputi untuk memproses permohonan. <span class="ref">Pasal 14 ayat (2)</span></li>
+<li><b>Verifikasi kelengkapan.</b> Deputi melalui sekretariat (Direktorat Pengembangan Kompetensi) memverifikasi kelengkapan permohonan dan membuat berita acara, memakai formulir Lampiran I. <span class="ref">Pasal 14 ayat (3), (6), dan (7)</span></li>
+<li><b>Rekomendasi.</b> Deputi menyampaikan rekomendasi hasil verifikasi kepada Kepala BRIN untuk ditetapkan. <span class="ref">Pasal 14 ayat (4)</span></li>
+<li><b>Penetapan.</b> Kepala BRIN menetapkan LAPI dengan keputusan untuk jangka waktu 5 tahun. Sekretariat menyampaikan hasilnya kepada pimpinan institusi, dan penetapan diumumkan kepada publik melalui sistem informasi BRIN. <span class="ref">Pasal 4 dan Pasal 14 ayat (5)</span></li>
+</ol>
+</div>
+<div>
+<h3>Setelah ditetapkan</h3>
+<ul class="plain">
+<li><b>Evaluasi tahunan.</b> LAPI menyampaikan laporan kinerja kepada Kepala BRIN, paling sedikit memuat jumlah dan status pemohon akreditasi serta pelaksanaan akreditasi. <span class="ref">Pasal 4 ayat (4) dan (5)</span></li>
+<li><b>Surveilans oleh BRIN</b> paling sedikit setahun sekali atau sesuai kebutuhan, dengan akses ke sistem informasi LAPI. <span class="ref">Pasal 15 ayat (1) dan (2)</span></li>
+<li><b>Perbaikan.</b> Ketidaksesuaian harus diperbaiki paling lama 1 tahun. Jika tidak, penetapan dicabut dengan keputusan Kepala BRIN dan diumumkan kepada publik. <span class="ref">Pasal 15 ayat (3) sampai (6)</span></li>
+<li><b>Penetapan kembali.</b> LAPI yang masa berlakunya berakhir dan dicabut penetapannya dapat mengajukan lagi, sesuai persyaratan Pasal 5 dan 8 serta prosedur Pasal 14. <span class="ref">Pasal 16</span></li>
+</ul>
+<h3>Sertifikasi asesor</h3>
+<ul class="plain">
+<li><b>Mengajukan.</b> Calon asesor mengajukan permohonan sertifikasi kepada Kepala BRIN. Syarat: ijazah sarjana; paling sedikit 3 buku ilmiah atau pengalaman manajerial akumulatif paling sedikit 5 tahun di bidang penerbitan ilmiah; surat pernyataan tidak pernah melakukan pelanggaran etika dalam publikasi ilmiah. <span class="ref">Pasal 9</span></li>
+<li><b>Mengikuti sertifikasi</b> selama 8 jam pembelajaran: pembekalan materi (tiga materi, masing-masing 2 jam pembelajaran) dan ujian tertulis serta praktik (2 jam pembelajaran). <span class="ref">Pasal 10</span></li>
+<li><b>Sertifikat asesor</b> berlaku paling lama 5 tahun. Perpanjangan langsung diberikan bila asesor aktif menilai paling sedikit 5 kali dalam 5 tahun, dibuktikan surat rekomendasi pimpinan LAPI kepada BRIN. <span class="ref">Pasal 11</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="penerbit" class="jalur jalur-b">
+<span class="tag">Jalur 2 · untuk Penerbit Ilmiah, termasuk IPB Press</span>
+<h2>Prosedur akreditasi penerbit</h2>
+<div class="two">
+<div>
+<h3>Dari persyaratan sampai status terakreditasi</h3>
+<ol class="flow">
+<li><b>Penuhi persyaratan.</b> Persyaratan administrasi (tujuh butir pokok) dan persyaratan teknis (tujuh butir pokok). Rinciannya ada di peta pikiran dan daftar periksa. <span class="ref">Pasal 17 sampai 24</span></li>
+<li><b>Ikuti mekanisme LAPI.</b> Pelaksanaan akreditasi memakai mekanisme yang ditetapkan LAPI dan wajib disampaikan secara terbuka dan transparan kepada publik pada situs web Penerbit Ilmiah (redaksi Pasal 29). Peraturan tidak merinci cara penerbit mengajukan permohonan. <span class="ref">Pasal 29 ayat (1) dan (2)</span></li>
+<li><b>Verifikasi dan asesmen.</b> Asesor memverifikasi dokumen permohonan serta kesesuaian proses bisnis dan manajemen mutu, lalu menyampaikan rekomendasi kepada pimpinan LAPI. LAPI melakukan asesmen sesuai Pasal 18 dan 19 memakai formulir dan berita acara Lampiran II. Berita acara ditandatangani pihak yang dinilai, ketua dewan editor, dan asesor. <span class="ref">Pasal 12 dan Pasal 29 ayat (3) dan (4)</span></li>
+<li><b>Penilaian per butir.</b> Setiap butir dinilai Sesuai, Perbaikan Minor, atau Perbaikan Mayor. <span class="ref">Pasal 30 ayat (1) sampai (3)</span></li>
+<li><b>Tindak lanjut catatan.</b> Penerbit dengan hasil minor atau mayor wajib menindaklanjuti catatan asesor dalam jangka waktu yang disepakati LAPI dan penerbit. <span class="ref">Pasal 30 ayat (5) dan (6)</span></li>
+<li><b>Status dan nomor akreditasi.</b> Bila semua indikator Sesuai, penerbit berhak atas status terakreditasi selama 5 tahun. Nomor akreditasi diberikan melalui LAPI setelah teregistrasi di pangkalan data BRIN, dengan jangka waktu penerbitan 1 hari kerja. Penerbit berhak mencantumkan status dan nomornya. <span class="ref">Pasal 30 ayat (4) dan (7), Pasal 31 dan 32</span></li>
+</ol>
+</div>
+<div>
+<h3>Setelah terakreditasi</h3>
+<ul class="plain">
+<li><b>Surveilans oleh LAPI</b> paling sedikit setahun sekali atau sesuai kebutuhan, dengan akses ke sistem informasi penerbit. <span class="ref">Pasal 33 ayat (1) dan (2)</span></li>
+<li><b>Perbaikan.</b> Ketidaksesuaian harus diperbaiki paling lama 6 bulan. Jika tidak, penetapan dicabut melalui berita acara dan diinformasikan kepada penerbit serta kepada publik melalui sistem informasi BRIN. <span class="ref">Pasal 33 ayat (3) sampai (5)</span></li>
+<li><b>Akreditasi ulang</b> dapat diajukan setelah status berakhir dan dicabut (redaksi Pasal 34 memakai “dan”), sesuai persyaratan Pasal 18 dan 19. <span class="ref">Pasal 34</span></li>
+<li><b>Bila LAPI tidak dapat</b> melaksanakan akreditasi, BRIN dapat melaksanakannya, dengan ketentuan yang ditetapkan Kepala BRIN. <span class="ref">Pasal 35</span></li>
+</ul>
+<h3>Arti penilaian per butir</h3>
 <div class="tbl"><table>
 <tr><th>Indikator (Pasal 30)</th><th>Artinya</th></tr>
 <tr><td>Sesuai</td><td>Memenuhi ketentuan, bukti dukung valid.</td></tr>
 <tr><td>Perbaikan Minor</td><td>Memenuhi ketentuan dan bukti valid, tetapi ada catatan yang perlu ditindaklanjuti.</td></tr>
 <tr><td>Perbaikan Mayor</td><td>Memenuhi ketentuan, tetapi bukti kurang valid atau tidak ada, dan ada catatan.</td></tr>
-</table></div></div>
+</table></div>
+</div>
 </div>
 </section>
 <section id="peta" class="peta">
@@ -173,6 +262,7 @@ footer{margin-top:clamp(56px,8vw,100px);padding-top:22px;border-top:1px solid va
 <section id="ipb" class="ipb">
 <h2>Catatan untuk IPB Press</h2>
 <ul>
+<li>Bagi penerbit, yang berlaku adalah prosedur akreditasi penerbit (Pasal 17–34). Prosedur menjadi LAPI (Pasal 4–16) hanya relevan bila institusi ingin menjadi lembaga akreditasi.</li>
 <li>Sebagai penerbit dari perguruan tinggi, jalur badan hukum yang relevan adalah surat keterangan yang disahkan pejabat berwenang (Pasal 18 huruf a angka 1). Jalur akta CV/PT berlaku untuk swasta.</li>
 <li>Butir yang perlu berupa dokumen atau sistem tersendiri: dewan editor (ketua dan editor teknis), pangkalan data Mitra Bestari dengan skor indeks, dokumen perencanaan dan evaluasi periodik, analisis risiko, dokumen proses bisnis, serta sistem daring yang menampilkan progres naskah.</li>
 <li>Aturan ini tidak menyebut kecerdasan buatan (AI) secara eksplisit. Sebagai usulan (bukan dari peraturan), isu AI paling dekat dengan butir analisis risiko (plagiasi dan pelanggaran etika) dan penilaian “kelegalan dan kepatutan” naskah.</li>
@@ -197,28 +287,28 @@ var MAP=[
  {t:"Dasar hukum",k:["Peraturan Badan Riset dan Inovasi Nasional Nomor 37 Tahun 2022, Berita Negara Tahun 2022 Nomor 981","Ditetapkan 19 September 2022, diundangkan 26 September 2022, berlaku sejak diundangkan (Pasal 36)"]},
  {t:"Cakupan (Pasal 2)",k:["Proses penerbitan Buku Ilmiah cetak dan elektronik","Bukan akreditasi jurnal"]},
  {t:"Tujuan (Pasal 3)",k:["Meningkatkan kualitas dan produktivitas buku ilmiah","Memastikan kelayakan substansi naskah","Jaminan mutu dan kepastian layanan bagi pengguna dan pihak terkait","Proses dan luaran sesuai standar dan kaidah penerbitan ilmiah"]}]},
-{t:"Penetapan LAPI",c:"#1c8fd1",k:[
+{t:"Jalur LAPI: penetapan dan pengawasan",c:"#1c8fd1",k:[
  {t:"Penetapan dan masa berlaku (Pasal 4)",k:["Keputusan Kepala BRIN setelah syarat administrasi dan teknis terpenuhi","Berlaku 5 tahun, dievaluasi tiap tahun berdasarkan laporan kinerja","Laporan memuat jumlah dan status pemohon serta pelaksanaan akreditasi","Penetapan diumumkan kepada publik melalui sistem informasi BRIN"]},
  {t:"Syarat administrasi (Pasal 5–7)",k:["Surat keterangan unit kerja atau akta pendirian","Dokumen struktur organisasi","Laporan keuangan tahunan: pendanaan tetap dan fungsi keuangan yang jelas"]},
  {t:"Syarat teknis (Pasal 8)",k:["Sistem manajemen akreditasi terdokumentasi, dari permohonan sampai sertifikat","Sistem informasi manajemen akreditasi","Minimal 3 asesor tetap tersertifikasi BRIN","Bila belum punya asesor tetap, ajukan sertifikasi calon asesor bersamaan dengan permohonan penetapan LAPI"]},
  {t:"Prosedur permohonan (Pasal 14)",k:["Pimpinan institusi mengajukan ke Kepala BRIN, tembusan Deputi","Direktorat Pengembangan Kompetensi sebagai sekretariat","Verifikasi kelengkapan dan berita acara memakai formulir Lampiran I (penilaian Sesuai atau Tidak)"]},
  {t:"Surveilans dan pencabutan (Pasal 15–16)",k:["BRIN melakukan surveilans paling sedikit setahun sekali dan memiliki akses ke sistem informasi LAPI","Perbaikan paling lama 1 tahun; jika tidak dilakukan, penetapan dicabut dan diumumkan","LAPI yang masa berlakunya berakhir dan dicabut penetapannya dapat mengajukan penetapan kembali (Pasal 16)"]}]},
-{t:"Asesor",c:"#5b5bd6",k:[
+{t:"Asesor: sertifikasi, tugas, dan larangan",c:"#5b5bd6",k:[
  {t:"Syarat calon asesor (Pasal 9)",k:["Ijazah sarjana","Minimal 3 buku ilmiah, atau pengalaman manajerial akumulatif minimal 5 tahun","Surat pernyataan tidak pernah melanggar etika publikasi ilmiah"]},
- {t:"Sertifikasi (Pasal 10–11)",k:["8 jam pelajaran: pembekalan materi 6 jam pelajaran dan ujian tertulis serta praktik 2 jam pelajaran","Sertifikat berlaku paling lama 5 tahun","Diperpanjang langsung bila aktif menilai paling sedikit 5 kali dalam 5 tahun"]},
+ {t:"Sertifikasi (Pasal 10–11)",k:["8 jam pembelajaran: pembekalan materi 6 jam pembelajaran dan ujian tertulis serta praktik 2 jam pembelajaran","Sertifikat berlaku paling lama 5 tahun","Diperpanjang langsung bila aktif menilai paling sedikit 5 kali dalam 5 tahun"]},
  {t:"Tugas dan larangan (Pasal 12–13)",k:["Verifikasi dokumen permohonan dan proses bisnis serta manajemen mutu","Rekomendasi ke pimpinan LAPI","Dilarang merangkap pengelola penerbit yang dinilai, menerima atau memberi hadiah, dan menyalahgunakan data"]}]},
-{t:"Syarat administrasi penerbit",c:"#d99a00",k:[
+{t:"Jalur penerbit: syarat administrasi",c:"#d99a00",k:[
  {t:"Pasal 18 huruf a–g",k:["Berbadan hukum: surat keterangan pejabat berwenang (instansi pemerintah atau perguruan tinggi) atau akta notaris CV/PT (swasta)","Struktur organisasi dan kegiatan penerbitan buku ilmiah tercantum dalam anggaran dasar dan/atau izin usaha","Anggota ikatan penerbit nasional atau internasional (kartu anggota)","Minimal 5 judul buku ilmiah ber-ISBN, tiap judul minimal 48 halaman","Alamat kantor jelas dan karyawan dengan surat penugasan","Situs web: profil, dewan editor, syarat pengusulan naskah, tahapan dan waktu penerbitan","Sistem daring yang menampilkan progres naskah"]}]},
-{t:"Syarat teknis penerbit",c:"#0e8a7d",k:[
+{t:"Jalur penerbit: syarat teknis",c:"#0e8a7d",k:[
  {t:"Dewan editor (Pasal 19–20)",k:["Surat keterangan pimpinan penerbit","Minimal ketua dan editor teknis","Editor teknis: ijazah relevan minimal D3, sertifikat pelatihan, atau sertifikat kompetensi lain"]},
  {t:"Pedoman dan Mitra Bestari (Pasal 19, 21–22)",k:["Pedoman standar penerbitan dicantumkan di situs web","Pangkalan data Mitra Bestari: nama, afiliasi, kepakaran, daftar publikasi, skor indeks","Mitra Bestari: 5 buku sebagai penulis, atau skor indeks minimal 10 dan minimal 2 buku sebagai penulis (ambang dapat diubah Kepala BRIN)"]},
  {t:"Dokumen wajib (Pasal 19, 23)",k:["Perencanaan dan evaluasi kerja periodik","Analisis risiko: mitigasi keterlambatan tahap dan pelanggaran etika (plagiasi atau pelanggaran etika lainnya)","Dokumen proses bisnis penerbitan ilmiah","Keberagaman dan inklusi, paling sedikit melalui informasi di situs web"]}]},
-{t:"Proses bisnis penerbitan",c:"#3d8b37",k:[
+{t:"Jalur penerbit: proses bisnis penerbitan",c:"#3d8b37",k:[
  {t:"1. Pemerolehan naskah (Pasal 25)",k:["Pencarian naskah potensial","Penerimaan naskah","Penyeleksian sesuai ketentuan penerbit"]},
  {t:"2. Penelaahan substansi (Pasal 26)",k:["Oleh Mitra Bestari","Menilai kebaruan dan kontribusi, peluang sitasi, kelayakan sebagai buku ilmiah, ketelitian data, kelegalan dan kepatutan"]},
  {t:"3. Pengemasan (Pasal 27)",k:["Penyuntingan: kelengkapan, kebahasaan, konsistensi","Pendesainan: format buku, elemen visual, ilustrasi","Pengoreksian: periksa hasil desain dan persetujuan penulis"]},
  {t:"4. Penyebarluasan (Pasal 28)",k:["Perjanjian penulis dan penerbit","Serah simpan sesuai peraturan","Visibilitas dan aksesibilitas terbitan"]}]},
-{t:"Hasil dan siklus akreditasi",c:"#2f4b7c",k:[
+{t:"Jalur penerbit: hasil dan siklus akreditasi",c:"#2f4b7c",k:[
  {t:"Pelaksanaan (Pasal 29)",k:["Mekanisme ditetapkan LAPI dan diumumkan terbuka di situs web penerbit","Asesmen memakai formulir dan berita acara Lampiran II (penilaian Sesuai, Perbaikan Minor, Perbaikan Mayor)"]},
  {t:"Hasil (Pasal 30–32)",k:["Per butir: Sesuai, Perbaikan Minor, atau Perbaikan Mayor","Semua Sesuai: status terakreditasi 5 tahun","Nomor akreditasi diberikan melalui LAPI setelah teregistrasi di pangkalan data BRIN; penerbitannya dalam 1 hari kerja","Penerbit berhak mencantumkan status dan nomor"]},
  {t:"Surveilans dan ulang (Pasal 33–35)",k:["Surveilans oleh LAPI paling sedikit setahun sekali","Perbaikan paling lama 6 bulan; jika tidak dilakukan, penetapan dicabut dan diumumkan","Akreditasi ulang dapat diajukan setelah status berakhir dan dicabut (redaksi Pasal 34), dengan syarat yang sama","Bila LAPI tidak dapat, BRIN dapat melaksanakan akreditasi"]}]}
